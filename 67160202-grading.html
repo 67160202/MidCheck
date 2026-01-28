@@ -216,6 +216,17 @@ document.getElementById("btn-calculate").addEventListener("click", handleCalcula
        document.getElementById("result-container").style.display = "none";
 }
 document.getElementById("btn-clear").addEventListener("click", handleClear);
+
+   // Auto-Load on Page Load
+   window.addEventListener("DOMContentLoaded", () => {
+       const history = loadFromStorage();
+       if (history && history.length > 0) {
+           console.log("Previous Data:", history);
+           // สามารถนำ history.map() ไปสร้าง List แสดงผลเพิ่มได้ตรงนี้
+       } else {
+           console.log("No data.");
+       }
+});
     </script>
     </body>
 </head>
