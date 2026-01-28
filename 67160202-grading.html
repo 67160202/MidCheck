@@ -2,6 +2,44 @@
 <html lang="th">
 <head>
     <body>
+        <div class="container">
+    <h2>Grade Calculator</h2>
+    
+    <!-- Input Fields -->
+    <div class="input-row">
+        <label>Student Name:</label>
+        <input id="student-name" type="text" placeholder="ชื่อ-นามสกุล" />
+    </div>
+    <div class="input-row">
+        <label>Subject:</label>
+        <input id="subject-name" type="text" placeholder="ชื่อวิชา" />
+    </div>
+    <div class="input-row">
+        <label>Midterm (20):</label>
+        <input id="midterm-score" type="text" />
+    </div>
+    <div class="input-row">
+        <label>Final (50):</label>
+        <input id="final-score" type="text" />
+    </div>
+    <div class="input-row">
+        <label>Assignment (30):</label>
+        <input id="assignment-score" type="text" />
+    </div>
+
+    <!-- Buttons -->
+    <div class="button-group">
+        <button id="btn-calculate">Calculate Grade</button>
+        <button id="btn-clear">Clear</button>
+    </div>
+
+    <!-- Result Section (hidden by default) -->
+    <div id="result-container" style="display: none;">
+        <p><strong>Total Score:</strong> <span id="total-score">0</span></p>
+        <p><strong>Final Grade:</strong> <span id="final-grade">-</span></p>
+        <p><strong>Status:</strong> <span id="pass-status">-</span></p>
+    </div>
+</div>
     <meta charset="UTF-8">
     <title>Grade Calculator</title>
     <style>
@@ -121,47 +159,55 @@
        const data = localStorage.getItem('studentData');
        return data ? JSON.parse(data) : null;
 }
+    // Main Handler - Calculate Button Click
+    function handleCalculate() {
+       const name = document.getElementById("student-name").value;
+       const subject = document.getElementById("subject-name").value;
+       const midterm = document.getElementById("midterm-score").value;
+       const final = document.getElementById("final-score").value;
+       const assignment = document.getElementById("assignment-score").value;
 
+       // Validation
+       if (!name || !subject) {
+           alert("Please enter student name and subject");
+           return;
+       }
+       if (!validateScore(midterm) || !validateScore(final) || !validateScore(assignment)) {
+           if (isNaN(midterm) || isNaN(final) || isNaN(assignment)) {
+               alert("Please enter valid numbers only");
+           } else {
+               alert("All scores must be between 0-100");
+           }
+           return;
+       }
+
+       // Process
+       const totalScore = calculateScore(midterm, final, assignment);
+       const grade = getGrade(totalScore);
+       const status = getStatus(grade);
+
+       // Update UI
+       document.getElementById("total-score").innerText = totalScore.toFixed(2);
+       document.getElementById("final-grade").innerText = grade;
+       document.getElementById("pass-status").innerText = status;
+       document.getElementById("result-container").style.display = "block";
+
+       // Save Data
+       const dataObj = {
+           name: name,
+           subject: subject,
+           midterm: Number(midterm),
+           final: Number(final),
+           assignment: Number(assignment),
+           score: totalScore,
+           grade: grade,
+           status: status
+       };
+       saveToStorage(dataObj);
+}
+document.getElementById("btn-calculate").addEventListener("click", handleCalculate);
 
     </script>
     </body>
 </head>
 
-<div class="container">
-    <h2>Grade Calculator</h2>
-    
-    <!-- Input Fields -->
-    <div class="input-row">
-        <label>Student Name:</label>
-        <input id="student-name" type="text" placeholder="ชื่อ-นามสกุล" />
-    </div>
-    <div class="input-row">
-        <label>Subject:</label>
-        <input id="subject-name" type="text" placeholder="ชื่อวิชา" />
-    </div>
-    <div class="input-row">
-        <label>Midterm (20):</label>
-        <input id="midterm-score" type="text" />
-    </div>
-    <div class="input-row">
-        <label>Final (50):</label>
-        <input id="final-score" type="text" />
-    </div>
-    <div class="input-row">
-        <label>Assignment (30):</label>
-        <input id="assignment-score" type="text" />
-    </div>
-
-    <!-- Buttons -->
-    <div class="button-group">
-        <button id="btn-calculate">Calculate Grade</button>
-        <button id="btn-clear">Clear</button>
-    </div>
-
-    <!-- Result Section (hidden by default) -->
-    <div id="result-container">
-        <p><strong>Total Score:</strong> <span id="total-score">0</span></p>
-        <p><strong>Final Grade:</strong> <span id="final-grade">-</span></p>
-        <p><strong>Status:</strong> <span id="pass-status">-</span></p>
-    </div>
-</div>
