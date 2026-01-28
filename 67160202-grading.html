@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
+    <body>
     <meta charset="UTF-8">
     <title>Grade Calculator</title>
     <style>
@@ -58,7 +59,8 @@
         #btn-clear:hover { background-color: #5a6268; }
 
         /* 4. Result Box */
-        #result-container { /* ซ่อนตอนเริ่มต้น */
+        #result-container { 
+            /* ซ่อนตอนเริ่มต้น */
             display: none;
             background-color: #e7ffd9;
             border-left: 4px solid #79ce77;
@@ -67,8 +69,25 @@
             margin-top: 15px;
         }
     </style>
+
+    <!-- Logic & Calculation with JavaScript -->
+    <script>
+        function validateScore(score) {
+    // 1. ตรวจสอบว่าเป็นค่าว่างหรือไม่
+    if (score === "" || score === null) return false;
+    
+    // 2. แปลงเป็นตัวเลข
+    const num = Number(score);
+    
+    // 3. ตรวจสอบว่าเป็นตัวเลข (ไม่ใช่ NaN) และอยู่ในช่วง 0-100
+    if (isNaN(num)) return false;
+    if (num < 0 || num > 100) return false;
+    
+    return true;
+}
+    </script>
+    </body>
 </head>
-<body>
 
 <div class="container">
     <h2>Grade Calculator</h2>
