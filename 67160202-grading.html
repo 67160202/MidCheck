@@ -116,6 +116,11 @@
        // แปลง Array เป็น String และบันทึกลง localStorage
        localStorage.setItem('studentData', JSON.stringify(currentData));
 }
+    // Load from Browser Storage
+    function loadFromStorage() {
+       const data = localStorage.getItem('studentData');
+       return data ? JSON.parse(data) : null;
+}
 
 
     </script>
