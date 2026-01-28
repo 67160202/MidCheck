@@ -105,6 +105,17 @@
     function getStatus(grade) {
        return grade === "F" ? "FAIL" : "PASS";
 }
+    // Save to LocalStorage
+    function saveToStorage(newData) {
+       // ดึงข้อมูลเก่าที่มีอยู่มาเป็น Array ก่อน (ถ้าไม่มีให้เป็น Array ว่าง)
+       let currentData = loadFromStorage() || [];
+    
+       // เพิ่มข้อมูลใหม่เข้าไปใน Array
+       currentData.push(newData);
+    
+       // แปลง Array เป็น String และบันทึกลง localStorage
+       localStorage.setItem('studentData', JSON.stringify(currentData));
+}
 
 
     </script>
